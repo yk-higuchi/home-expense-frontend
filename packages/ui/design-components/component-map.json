@@ -21,12 +21,12 @@
       "source": ["app/src/ui/parts/app-side-bar.tsx"]
     },
     "ナビバー": {
-      "code": ["NavBar"],
+      "code": ["NavBar", "MenuButton"],
       "source": ["app/src/ui/parts/site-menu.tsx"],
       "variants": {
         "状態": {
           "通常": "既定",
-          "フォーカス": "メニューのボタンの :focus-visible（app/src/ui/parts/site-menu.module.css）"
+          "フォーカス": "MenuButton の :focus-visible"
         }
       }
     },
@@ -66,22 +66,28 @@
       "code": ["TableActions"],
       "variants": {
         "端末": {
-          "マウス": "通常の幅（app/src/ui/parts/table-columns.module.css の --row-actions-width、104px）",
+          "マウス": "通常の幅（Table の --row-actions-width、104px。tableColumnWidth.rowActions）",
           "タッチ": "@media (pointer: coarse)（ボタン 44×44、--row-actions-width を 124px に広げる）"
         }
       }
     },
     "支出属性テーブル行": {
+      "code": [
+        "Table",
+        "TableColumnsHead",
+        "TableSkeleton",
+        "SortableRowActions"
+      ],
       "source": ["app/src/ui/parts/expense-attribute-table.tsx"],
       "variants": {
         "種類": {
-          "見出し": "TableHead",
+          "見出し": "TableColumnsHead",
           "データ": "TableRow",
-          "読み込み中": "SkeletonTable（app/src/ui/skeletons.tsx）"
+          "読み込み中": "TableSkeleton"
         },
         "幅": {
           "PC": "幅 768px 以上（表の列）",
-          "スマートフォン": "@media (width <= 767px)（.compact。つまみ・属性名・ActionMenu の 1 段。app/src/ui/parts/attribute-row-actions.tsx）"
+          "スマートフォン": "@media (width <= 767px)（Table の layout=\"compact\"。つまみ・属性名・ActionMenu の 1 段。SortableRowActions）"
         }
       }
     },
@@ -102,58 +108,67 @@
       "code": ["BreakdownItem"]
     },
     "月別行": {
+      "code": ["Table", "TableColumnsHead", "TableSkeleton"],
       "source": ["app/src/ui/annual-report.tsx"],
       "variants": {
         "種類": {
-          "見出し": "TableHead",
+          "見出し": "TableColumnsHead",
           "データ": "TableRow",
-          "読み込み中": "SkeletonTable（app/src/ui/skeletons.tsx）"
+          "読み込み中": "TableSkeleton"
         },
         "幅": {
           "PC": "幅 768px 以上（金額の列の最小幅 128px）",
-          "スマートフォン": "@media (width <= 767px)（.fit。中身の幅・文字/補足・左右 4px）"
+          "スマートフォン": "@media (width <= 767px)（Table の layout=\"fit\"。中身の幅・文字/補足・左右 4px）"
         }
       }
     },
     "支出テーブル行": {
+      "code": ["Table", "TableColumnsHead", "TableSkeleton"],
       "source": ["app/src/ui/parts/expense-table.tsx"],
       "variants": {
         "種類": {
-          "見出し": "TableHead",
+          "見出し": "TableColumnsHead",
           "データ": "TableRow",
-          "読み込み中": "SkeletonTable（app/src/ui/skeletons.tsx）"
+          "読み込み中": "TableSkeleton"
         },
         "幅": {
           "PC": "幅 768px 以上（表の列）",
-          "スマートフォン": "@media (width <= 767px)（app/src/ui/parts/table-columns.module.css の .stacked。2 段の行）"
+          "スマートフォン": "@media (width <= 767px)（Table の layout=\"stacked\"、TableCell の mobile。2 段の行）"
         }
       }
     },
     "収入テーブル行": {
+      "code": ["Table", "TableColumnsHead", "TableSkeleton"],
       "source": ["app/src/ui/parts/income-table.tsx"],
       "variants": {
         "種類": {
-          "見出し": "TableHead",
+          "見出し": "TableColumnsHead",
           "データ": "TableRow",
-          "読み込み中": "SkeletonTable（app/src/ui/skeletons.tsx）"
+          "読み込み中": "TableSkeleton"
         },
         "幅": {
           "PC": "幅 768px 以上（表の列）",
-          "スマートフォン": "@media (width <= 767px)（app/src/ui/parts/table-columns.module.css の .stacked。2 段の行）"
+          "スマートフォン": "@media (width <= 767px)（Table の layout=\"stacked\"、TableCell の mobile。2 段の行）"
         }
       }
     },
     "収入属性テーブル行": {
+      "code": [
+        "Table",
+        "TableColumnsHead",
+        "TableSkeleton",
+        "SortableRowActions"
+      ],
       "source": ["app/src/ui/parts/income-attribute-table.tsx"],
       "variants": {
         "種類": {
-          "見出し": "TableHead",
+          "見出し": "TableColumnsHead",
           "データ": "TableRow",
-          "読み込み中": "SkeletonTable（app/src/ui/skeletons.tsx）"
+          "読み込み中": "TableSkeleton"
         },
         "幅": {
           "PC": "幅 768px 以上（表の列）",
-          "スマートフォン": "@media (width <= 767px)（.compact。つまみ・属性名・ActionMenu の 1 段。app/src/ui/parts/attribute-row-actions.tsx）"
+          "スマートフォン": "@media (width <= 767px)（Table の layout=\"compact\"。つまみ・属性名・ActionMenu の 1 段。SortableRowActions）"
         }
       }
     },
@@ -178,7 +193,7 @@
       }
     },
     "削除確認ダイアログ": {
-      "code": ["Dialog"],
+      "code": ["Dialog", "DetailList"],
       "source": ["app/src/ui/parts/delete-dialog.tsx"]
     },
     "ボタン": {
@@ -314,17 +329,17 @@
       "source": ["app/src/ui/parts/expense-attribute-table.tsx"],
       "variants": {
         "端末": {
-          "マウス": "通常の幅（app/src/ui/parts/table-columns.module.css の --handle-width、64px）",
+          "マウス": "通常の幅（Table の --handle-width、64px。tableColumnWidth.handle）",
           "タッチ": "@media (pointer: coarse)（つまみ 44×44、--handle-width を 76px に広げる）"
         }
       }
     },
     "並べ替え操作セル": {
-      "code": ["ReorderButtons", "TableActions"],
+      "code": ["ReorderButtons", "TableActions", "SortableRowActions"],
       "source": ["app/src/ui/parts/expense-attribute-table.tsx"],
       "variants": {
         "端末": {
-          "マウス": "通常の幅（app/src/ui/parts/table-columns.module.css の --reorder-actions-width、146px）",
+          "マウス": "通常の幅（Table の --reorder-actions-width、146px。tableColumnWidth.reorderActions）",
           "タッチ": "@media (pointer: coarse)（ボタン 44×44、--reorder-actions-width を 222px に広げる）"
         }
       }
@@ -366,7 +381,7 @@
       }
     },
     "読み込みエラー": {
-      "code": ["LoadError"]
+      "code": ["LoadError", "TableError"]
     },
     "アイコン/メニュー": {
       "code": ["MenuIcon"]
@@ -491,7 +506,7 @@
       "note": "role=\"listbox\" のポップオーバー"
     },
     "先頭へ戻るボタン": {
-      "source": ["app/src/ui/parts/back-to-top.tsx"],
+      "code": ["BackToTop"],
       "variants": {
         "状態": {
           "通常": "通常",
@@ -534,6 +549,10 @@
     "Breakdown": "内訳グループ見出しを並べる枠",
     "TableHead": "表の見出しの行。テーブル行の部品の 種類=見出し で表す",
     "TableBody": "表の本体。テーブル行の部品で表す",
-    "TableRow": "表の行。テーブル行の部品の 種類=データ で表す"
+    "TableRow": "表の行。テーブル行の部品の 種類=データ で表す",
+    "Form": "登録・編集のフォームの枠（幅 652px まで・中央寄せ）。Figma では画面の中で組んでいる",
+    "FormLayout": "Form と同じ枠を form 以外（読み込み中・読み込めないとき・見つからないとき）で使う",
+    "FormActions": "フォームの下の「一覧に戻る」と送信のボタンの並び。Figma では画面の中で ボタン を並べている",
+    "VisuallyHidden": "見た目だけ隠して読み上げには残す部品で、見た目がない"
   }
 }

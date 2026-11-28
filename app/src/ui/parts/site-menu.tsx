@@ -1,6 +1,6 @@
 "use client";
 
-import { MenuIcon } from "@home-expense/ui";
+import { MenuButton } from "@home-expense/ui";
 import {
   createContext,
   type MouseEvent,
@@ -68,26 +68,20 @@ export const SiteMenuButton = (): ReactElement => {
   const { open, setOpen, collapsed, setCollapsed } = useContext(MenuContext);
   return (
     <>
-      <button
-        type="button"
-        className={[style.button, style.mobile].join(" ")}
-        aria-expanded={open}
-        aria-controls={MENU_ID}
-        onClick={() => setOpen(!open)}
-      >
-        <MenuIcon size={20} />
-        <span className={style.label}>メニュー</span>
-      </button>
-      <button
-        type="button"
-        className={[style.button, style.desktop].join(" ")}
-        aria-expanded={!collapsed}
-        aria-controls={MENU_ID}
-        onClick={() => setCollapsed(!collapsed)}
-      >
-        <MenuIcon size={20} />
-        <span className={style.label}>メニュー</span>
-      </button>
+      <span className={style.mobile}>
+        <MenuButton
+          expanded={open}
+          controls={MENU_ID}
+          onClick={() => setOpen(!open)}
+        />
+      </span>
+      <span className={style.desktop}>
+        <MenuButton
+          expanded={!collapsed}
+          controls={MENU_ID}
+          onClick={() => setCollapsed(!collapsed)}
+        />
+      </span>
     </>
   );
 };

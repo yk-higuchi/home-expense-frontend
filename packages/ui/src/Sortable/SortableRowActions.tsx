@@ -1,12 +1,14 @@
 "use client";
 
-import { ActionMenu, ReorderButtons, TableActions } from "@home-expense/ui";
 import type { ReactElement } from "react";
-import style from "@/ui/parts/attribute-table.module.css";
-import columns from "@/ui/parts/table-columns.module.css";
 
-interface Props {
-  name: string;
+import { ActionMenu } from "../ActionMenu/ActionMenu";
+import { TableActions } from "../Table/TableActions";
+import { ReorderButtons } from "./Sortable";
+import styles from "./SortableRowActions.module.css";
+
+export interface SortableRowActionsProps {
+  label: string;
   canMoveUp: boolean;
   canMoveDown: boolean;
   onMoveUp: () => void;
@@ -15,19 +17,19 @@ interface Props {
   onDelete?: () => void;
 }
 
-const AttributeRowActions = ({
-  name,
+export const SortableRowActions = ({
+  label,
   canMoveUp,
   canMoveDown,
   onMoveUp,
   onMoveDown,
   onEdit,
   onDelete,
-}: Props): ReactElement => (
+}: SortableRowActionsProps): ReactElement => (
   <>
-    <div className={[style.actions, columns.desktopOnly].join(" ")}>
+    <div className={styles.desktop}>
       <ReorderButtons
-        label={name}
+        label={label}
         onMoveUp={onMoveUp}
         onMoveDown={onMoveDown}
         canMoveUp={canMoveUp}
@@ -37,14 +39,14 @@ const AttributeRowActions = ({
         <TableActions
           onEdit={onEdit}
           onDelete={onDelete}
-          editLabel={`${name}を編集`}
-          deleteLabel={`${name}を削除`}
+          editLabel={`${label}を編集`}
+          deleteLabel={`${label}を削除`}
         />
       )}
     </div>
-    <span className={columns.mobileOnly}>
+    <span className={styles.mobile}>
       <ActionMenu
-        label={`${name}の操作`}
+        label={`${label}の操作`}
         items={[
           { label: "上へ移動", onSelect: onMoveUp, disabled: !canMoveUp },
           { label: "下へ移動", onSelect: onMoveDown, disabled: !canMoveDown },
@@ -59,4 +61,3 @@ const AttributeRowActions = ({
     </span>
   </>
 );
-export default AttributeRowActions;

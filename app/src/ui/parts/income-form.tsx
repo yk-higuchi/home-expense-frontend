@@ -1,13 +1,18 @@
 "use client";
 
-import { DateInput, ErrorMessage, Select, TextInput } from "@home-expense/ui";
+import {
+  DateInput,
+  ErrorMessage,
+  Form,
+  Select,
+  TextInput,
+} from "@home-expense/ui";
 import { type ReactElement, useActionState } from "react";
 import { type FormAction, initialFormState } from "@/core/form/form-state";
 import type { Income } from "@/core/income";
 import type { IncomeAttributes } from "@/core/income-attribute";
 import { useFocusFirstError } from "@/ui/hooks/use-focus-first-error";
 import FormActions from "@/ui/parts/form-actions";
-import style from "./form.module.css";
 
 interface Props {
   income?: Income | Record<string, never>;
@@ -33,12 +38,7 @@ const IncomeForm = ({
   const { id, version, description, amount, receiveDate, attributeId } = income;
   const { errors, values, message } = state;
   return (
-    <form
-      ref={formRef}
-      action={formAction}
-      className={style.formStyle}
-      noValidate
-    >
+    <Form ref={formRef} action={formAction} noValidate>
       <input type="hidden" name="incomeId" value={id} />
       <input type="hidden" name="version" value={version ?? ""} />
       <input type="hidden" name="returnTo" value={returnTo ?? ""} />
@@ -78,7 +78,7 @@ const IncomeForm = ({
       </Select>
       {message && <ErrorMessage>{message}</ErrorMessage>}
       <FormActions backHref={backHref}>{buttonTitle}</FormActions>
-    </form>
+    </Form>
   );
 };
 

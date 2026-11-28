@@ -1,5 +1,6 @@
 "use client";
 
+import { VisuallyHidden } from "@home-expense/ui";
 import {
   createContext,
   type MouseEvent,
@@ -81,9 +82,9 @@ export const PageContent = ({
       <div className={skeleton ? style.leaving : style.current}>{children}</div>
       {skeleton && (
         <div className={style.next} aria-busy="true">
-          <p className={style.srOnly} role="status">
+          <VisuallyHidden as="p" role="status">
             読み込み中
-          </p>
+          </VisuallyHidden>
           {skeleton}
         </div>
       )}

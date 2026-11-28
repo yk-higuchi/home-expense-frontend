@@ -1,12 +1,11 @@
 "use client";
 
-import { ErrorMessage, Select, TextInput } from "@home-expense/ui";
+import { ErrorMessage, Form, Select, TextInput } from "@home-expense/ui";
 import { type ReactElement, useActionState } from "react";
 import type { ExpenseAttribute } from "@/core/expense-attribute";
 import { type FormAction, initialFormState } from "@/core/form/form-state";
 import { useFocusFirstError } from "@/ui/hooks/use-focus-first-error";
 import FormActions from "@/ui/parts/form-actions";
-import style from "./form.module.css";
 
 interface Props {
   expenseAttribute?: ExpenseAttribute | Record<string, never>;
@@ -29,12 +28,7 @@ const ExpenseAttributeForm = ({
   const { errors, values, message } = state;
   const isEdit = id !== undefined;
   return (
-    <form
-      ref={formRef}
-      action={formAction}
-      className={style.formStyle}
-      noValidate
-    >
+    <Form ref={formRef} action={formAction} noValidate>
       <input type="hidden" name="expenseAttributeId" value={id} />
       <input type="hidden" name="version" value={version ?? ""} />
       {isEdit && <input type="hidden" name="category" value={category} />}
@@ -58,7 +52,7 @@ const ExpenseAttributeForm = ({
       </Select>
       {message && <ErrorMessage>{message}</ErrorMessage>}
       <FormActions backHref={backHref}>{buttonTitle}</FormActions>
-    </form>
+    </Form>
   );
 };
 

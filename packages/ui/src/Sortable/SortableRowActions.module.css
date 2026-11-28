@@ -1,0 +1,19 @@
+.desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-inline);
+}
+
+.mobile {
+  display: none;
+}
+
+@media (width <= 767px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: inline-flex;
+  }
+}

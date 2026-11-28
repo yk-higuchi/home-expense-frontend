@@ -24,6 +24,17 @@ pnpm fix              # Biome と Stylelint の自動修正
 - React 19 以上が前提。`ref` は props として受け取り、そのまま要素に渡す（`forwardRef` は使わない）。
 - 部品ごとに `*.stories.tsx` を書き、`parameters.design` に対応する Figma のノードの URL を入れる。
 
+## アプリと部品の分け方
+
+- 見た目（CSS・Figma の部品に当たるもの）と、画面の幅やタッチで変わる見せ方は部品に置く。URL・ルーター・Cookie・データ・文言の組み立ては、アプリ（`app/src/ui`）に置く。
+- 部品がアプリの見た目に合わせて持つもの：
+  - 表（`Table`）のスマホ用の並び（`layout`：`stacked`・`compact`・`fit`）とセルの役割（`TableCell` の `mobile`、`data-mobile` として出す）、操作の列・つまみの列の幅（`--row-actions-width` など。タッチの端末で広がる。列の定義からは `tableColumnWidth` で指す）、保存した行の強調（`TableRow` の `highlighted`）。
+  - 列の定義（`TableColumn`）から表の最小幅と並びを決める `tableColumnsProps`、見出しの `TableColumnsHead`、読み込み中の `TableSkeleton`、読み込めないときの `TableError`。列の中身（見出しの文言・幅）はアプリで決める。
+  - 並べ替えのできる行の操作（`SortableRowActions`）。幅 768px 以上は上下ボタンと編集・削除、767px 以下は「…」のメニューにまとめる。
+  - メニューのボタン（`MenuButton`）。開閉の状態と、どの幅でどちらのボタンを出すかはアプリが決める。
+  - 「ページの先頭へ」（`BackToTop`）。`watch` の要素（既定は `header`）が見えなくなると出す。ページ全体がスクロールしないときは出ないので、幅の条件は持たない。
+  - 項目と値の並び（`DetailList`）、フォームの枠（`Form`・`FormLayout`）と下のボタン（`FormActions`。リンクの部品は props で受け取る）、見た目だけ隠す `VisuallyHidden`。
+
 ## 実装メモ
 
 - Storybook の設定（`.storybook/main.ts`）では、アドオンとフレームワークを絶対パスで指定している。pnpm のモノレポでパッケージを確実に解決するため。

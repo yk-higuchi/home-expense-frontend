@@ -6,9 +6,11 @@ import {
   TableActions,
   TableBody,
   TableCell,
+  TableColumnsHead,
   TableEmpty,
   TableRow,
   Toast,
+  tableColumnsProps,
   useToast,
 } from "@home-expense/ui";
 import { useSearchParams } from "next/navigation";
@@ -22,12 +24,7 @@ import { useSavedHighlight } from "@/ui/hooks/use-saved-highlight";
 import DeleteDialog from "@/ui/parts/delete-dialog";
 import { useListNavigation } from "@/ui/parts/list-frame";
 import { usePageTransition } from "@/ui/parts/page-transition";
-import savedStyle from "@/ui/parts/saved-row.module.css";
-import {
-  ColumnsHead,
-  INCOME_COLUMNS,
-  tableProps,
-} from "@/ui/parts/table-columns";
+import { INCOME_COLUMNS } from "@/ui/parts/table-columns";
 
 interface Props {
   incomes: Incomes;
@@ -68,12 +65,12 @@ const IncomeTable = ({
   return (
     <>
       <Table
-        {...tableProps(INCOME_COLUMNS)}
+        {...tableColumnsProps(INCOME_COLUMNS)}
         footer={footer}
         loading={loading}
         stickyHeader
       >
-        <ColumnsHead columns={INCOME_COLUMNS} />
+        <TableColumnsHead columns={INCOME_COLUMNS} />
         <TableBody>
           {optimisticIncomes.length === 0 && <TableEmpty colSpan={6} />}
           {optimisticIncomes.map(
@@ -86,18 +83,16 @@ const IncomeTable = ({
                 <TableRow
                   key={id ?? no}
                   id={`row-${id}`}
-                  className={
-                    saved.highlightedId === id ? savedStyle.saved : undefined
-                  }
+                  highlighted={saved.highlightedId === id}
                 >
-                  <TableCell data-mobile="hide">{no}</TableCell>
-                  <TableCell data-mobile="title">{description}</TableCell>
-                  <TableCell align="end" data-mobile="amount">
+                  <TableCell mobile="hide">{no}</TableCell>
+                  <TableCell mobile="title">{description}</TableCell>
+                  <TableCell align="end" mobile="amount">
                     <Amount value={amount} />
                   </TableCell>
-                  <TableCell data-mobile="date">{receiveDate}</TableCell>
-                  <TableCell data-mobile="attribute">{attributeName}</TableCell>
-                  <TableCell data-mobile="actions">
+                  <TableCell mobile="date">{receiveDate}</TableCell>
+                  <TableCell mobile="attribute">{attributeName}</TableCell>
+                  <TableCell mobile="actions">
                     {id && (
                       <TableActions
                         onEdit={() => onEdit(id)}

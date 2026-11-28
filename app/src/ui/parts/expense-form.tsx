@@ -1,13 +1,18 @@
 "use client";
 
-import { DateInput, ErrorMessage, Select, TextInput } from "@home-expense/ui";
+import {
+  DateInput,
+  ErrorMessage,
+  Form,
+  Select,
+  TextInput,
+} from "@home-expense/ui";
 import { type ChangeEvent, type ReactElement, useActionState } from "react";
 import type { Expense } from "@/core/expense";
 import type { ExpenseAttributes } from "@/core/expense-attribute";
 import { type FormAction, initialFormState } from "@/core/form/form-state";
 import { useFocusFirstError } from "@/ui/hooks/use-focus-first-error";
 import FormActions from "@/ui/parts/form-actions";
-import style from "./form.module.css";
 
 interface Props {
   expense?: Expense | Record<string, never>;
@@ -46,12 +51,7 @@ const ExpenseForm = ({
     onCategoryChange(event.currentTarget.value);
   };
   return (
-    <form
-      ref={formRef}
-      action={formAction}
-      className={style.formStyle}
-      noValidate
-    >
+    <Form ref={formRef} action={formAction} noValidate>
       <input type="hidden" name="expenseId" value={id} />
       <input type="hidden" name="version" value={version ?? ""} />
       <input type="hidden" name="returnTo" value={returnTo ?? ""} />
@@ -100,7 +100,7 @@ const ExpenseForm = ({
       </Select>
       {message && <ErrorMessage>{message}</ErrorMessage>}
       <FormActions backHref={backHref}>{buttonTitle}</FormActions>
-    </form>
+    </Form>
   );
 };
 

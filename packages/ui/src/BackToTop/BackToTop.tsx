@@ -1,38 +1,49 @@
 "use client";
 
-import { ChevronUpIcon } from "@home-expense/ui";
 import { type ReactElement, useEffect, useState } from "react";
-import style from "@/ui/parts/back-to-top.module.css";
 
-const BackToTop = (): ReactElement | null => {
+import { ChevronUpIcon } from "../icons/icons";
+import styles from "./BackToTop.module.css";
+
+export interface BackToTopProps {
+  watch?: string;
+  focusTarget?: string;
+  label?: string;
+}
+
+export const BackToTop = ({
+  watch = "header",
+  focusTarget,
+  label = "ページの先頭へ",
+}: BackToTopProps): ReactElement | null => {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const header = document.querySelector("header");
-    if (!header) return;
+    const target = document.querySelector(watch);
+    if (!target) return;
     const observer = new IntersectionObserver(([entry]) =>
       setVisible(!entry.isIntersecting),
     );
-    observer.observe(header);
+    observer.observe(target);
     return () => observer.disconnect();
-  }, []);
+  }, [watch]);
   if (!visible) return null;
   const handleClick = (): void => {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    document.getElementById("main")?.focus({ preventScroll: true });
+    if (focusTarget)
+      document.getElementById(focusTarget)?.focus({ preventScroll: true });
   };
   return (
     <button
       type="button"
-      className={style.button}
-      aria-label="ページの先頭へ"
-      title="ページの先頭へ"
+      className={styles.button}
+      aria-label={label}
+      title={label}
       onClick={handleClick}
     >
       <ChevronUpIcon size={20} />
     </button>
   );
 };
-export default BackToTop;

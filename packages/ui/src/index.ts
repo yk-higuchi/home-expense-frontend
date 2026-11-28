@@ -2,6 +2,8 @@ export type { ActionMenuItem, ActionMenuProps } from "./ActionMenu/ActionMenu";
 export { ActionMenu } from "./ActionMenu/ActionMenu";
 export type { AmountProps } from "./Amount/Amount";
 export { Amount } from "./Amount/Amount";
+export type { BackToTopProps } from "./BackToTop/BackToTop";
+export { BackToTop } from "./BackToTop/BackToTop";
 export type {
   BarListItem,
   BarListProps,
@@ -23,10 +25,21 @@ export type { ChartProps, ChartSeries } from "./Chart/Chart";
 export { Chart } from "./Chart/Chart";
 export type { DateInputProps } from "./DateInput/DateInput";
 export { DateInput } from "./DateInput/DateInput";
+export type {
+  DetailListItem,
+  DetailListProps,
+} from "./DetailList/DetailList";
+export { DetailList } from "./DetailList/DetailList";
 export type { DialogProps } from "./Dialog/Dialog";
 export { Dialog } from "./Dialog/Dialog";
 export type { ErrorMessageProps } from "./ErrorMessage/ErrorMessage";
 export { ErrorMessage } from "./ErrorMessage/ErrorMessage";
+export type {
+  FormActionsProps,
+  FormLayoutProps,
+  FormProps,
+} from "./Form/Form";
+export { Form, FormActions, FormLayout } from "./Form/Form";
 export { formatCompact, formatYen } from "./format/format";
 export {
   CalendarIcon,
@@ -45,6 +58,8 @@ export {
 } from "./icons/icons";
 export type { LoadErrorProps } from "./LoadError/LoadError";
 export { LoadError } from "./LoadError/LoadError";
+export type { MenuButtonProps } from "./NavBar/MenuButton";
+export { MenuButton } from "./NavBar/MenuButton";
 export type { NavBarProps } from "./NavBar/NavBar";
 export { NavBar } from "./NavBar/NavBar";
 export type { PaginationProps } from "./Pagination/Pagination";
@@ -69,6 +84,8 @@ export {
   ReorderButtons,
   SortableStatus,
 } from "./Sortable/Sortable";
+export type { SortableRowActionsProps } from "./Sortable/SortableRowActions";
+export { SortableRowActions } from "./Sortable/SortableRowActions";
 export type { SortableListOptions } from "./Sortable/useSortableList";
 export { useSortableList } from "./Sortable/useSortableList";
 export type { SubmitButtonProps } from "./SubmitButton/SubmitButton";
@@ -86,9 +103,13 @@ export {
   SummaryRow,
 } from "./Summary/Summary";
 export type {
+  TableCellProps,
   TableEmptyProps,
   TableHeaderCellProps,
+  TableLayout,
+  TableMobileArea,
   TableProps,
+  TableRowProps,
 } from "./Table/Table";
 export {
   Table,
@@ -101,9 +122,24 @@ export {
 } from "./Table/Table";
 export type { TableActionsProps } from "./Table/TableActions";
 export { TableActions } from "./Table/TableActions";
+export type {
+  TableColumn,
+  TableColumnsHeadProps,
+  TableErrorProps,
+  TableSkeletonProps,
+} from "./Table/TableColumns";
+export {
+  TableColumnsHead,
+  TableError,
+  TableSkeleton,
+  tableColumnsProps,
+  tableColumnWidth,
+} from "./Table/TableColumns";
 export type { TextInputProps } from "./TextInput/TextInput";
 export { TextInput } from "./TextInput/TextInput";
 export type { ToastNotice, ToastProps } from "./Toast/Toast";
 export { Toast } from "./Toast/Toast";
 export type { ToastControl } from "./Toast/useToast";
 export { useToast } from "./Toast/useToast";
+export type { VisuallyHiddenProps } from "./VisuallyHidden/VisuallyHidden";
+export { VisuallyHidden } from "./VisuallyHidden/VisuallyHidden";
