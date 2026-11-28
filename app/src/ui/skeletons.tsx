@@ -3,6 +3,7 @@ import {
   BreakdownGroup,
   Button,
   Card,
+  FormLayout,
   PlusIcon,
   Select,
   Skeleton,
@@ -11,23 +12,22 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableColumnsHead,
   TableRow,
+  TableSkeleton,
   TextInput,
+  tableColumnsProps,
 } from "@home-expense/ui";
 import type { ReactElement } from "react";
 import annual from "@/ui/annual-report.module.css";
 import aggregate from "@/ui/expense-aggregate.module.css";
-import form from "@/ui/parts/form.module.css";
 import layout from "@/ui/parts/list-layout.module.css";
 import {
   ANNUAL_COLUMNS,
-  ColumnsHead,
   EXPENSE_ATTRIBUTE_COLUMNS,
   EXPENSE_COLUMNS,
   INCOME_ATTRIBUTE_COLUMNS,
   INCOME_COLUMNS,
-  SkeletonTable,
-  tableProps,
 } from "@/ui/parts/table-columns";
 import style from "./skeletons.module.css";
 
@@ -58,7 +58,7 @@ const ExpenseListSkeleton = (): ReactElement => (
       </div>
       <AddButton />
     </div>
-    <SkeletonTable columns={EXPENSE_COLUMNS} />
+    <TableSkeleton columns={EXPENSE_COLUMNS} />
   </div>
 );
 
@@ -70,7 +70,7 @@ const IncomeListSkeleton = (): ReactElement => (
       </div>
       <AddButton />
     </div>
-    <SkeletonTable columns={INCOME_COLUMNS} />
+    <TableSkeleton columns={INCOME_COLUMNS} />
   </div>
 );
 
@@ -82,14 +82,14 @@ const ExpenseAttributeListSkeleton = (): ReactElement => (
       </div>
       <AddButton />
     </div>
-    <SkeletonTable columns={EXPENSE_ATTRIBUTE_COLUMNS} />
+    <TableSkeleton columns={EXPENSE_ATTRIBUTE_COLUMNS} />
   </div>
 );
 
 const IncomeAttributeListSkeleton = (): ReactElement => (
   <div className={layout.page}>
     <AddButton />
-    <SkeletonTable columns={INCOME_ATTRIBUTE_COLUMNS} />
+    <TableSkeleton columns={INCOME_ATTRIBUTE_COLUMNS} />
   </div>
 );
 
@@ -130,8 +130,13 @@ const AnnualReportSkeleton = (): ReactElement => (
         <div className={style.chart} />
       </Card>
       <Card title="月別の収支">
-        <Table variant="plain" {...tableProps(ANNUAL_COLUMNS)}>
-          <ColumnsHead columns={ANNUAL_COLUMNS} />
+        <Table
+          variant="plain"
+          {...tableColumnsProps(ANNUAL_COLUMNS)}
+          layout="fit"
+          className={annual.monthly}
+        >
+          <TableColumnsHead columns={ANNUAL_COLUMNS} />
           <TableBody>
             {Array.from({ length: 12 }, (_, month) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: 月の並びは固定
@@ -159,7 +164,7 @@ const FormSkeleton = ({
   fields: readonly FieldKind[];
   button: string;
 }): ReactElement => (
-  <div className={form.formStyle}>
+  <FormLayout>
     {fields.map(([label, kind]) =>
       kind === "text" ? (
         <TextInput key={label} label={label} skeleton />
@@ -170,7 +175,7 @@ const FormSkeleton = ({
     <Button fullWidth skeleton>
       {button}
     </Button>
-  </div>
+  </FormLayout>
 );
 
 const FIELDS: Record<string, readonly FieldKind[]> = {

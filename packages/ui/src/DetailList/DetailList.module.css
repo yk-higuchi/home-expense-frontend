@@ -1,4 +1,4 @@
-.details {
+.list {
   display: grid;
   gap: var(--space-100);
   margin: 0;
@@ -8,14 +8,14 @@
   line-height: var(--text-body-line-height);
 }
 
-.detail {
+.item {
   display: grid;
   grid-template-columns: 6em minmax(0, 1fr);
   gap: var(--gap-inline);
 }
 
-.detail dt,
-.detail dd {
+.item dt,
+.item dd {
   margin: 0;
   overflow-wrap: anywhere;
 }

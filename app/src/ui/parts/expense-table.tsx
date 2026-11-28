@@ -6,9 +6,11 @@ import {
   TableActions,
   TableBody,
   TableCell,
+  TableColumnsHead,
   TableEmpty,
   TableRow,
   Toast,
+  tableColumnsProps,
   useToast,
 } from "@home-expense/ui";
 import { useSearchParams } from "next/navigation";
@@ -22,12 +24,7 @@ import { useSavedHighlight } from "@/ui/hooks/use-saved-highlight";
 import DeleteDialog from "@/ui/parts/delete-dialog";
 import { useListNavigation } from "@/ui/parts/list-frame";
 import { usePageTransition } from "@/ui/parts/page-transition";
-import savedStyle from "@/ui/parts/saved-row.module.css";
-import {
-  ColumnsHead,
-  EXPENSE_COLUMNS,
-  tableProps,
-} from "@/ui/parts/table-columns";
+import { EXPENSE_COLUMNS } from "@/ui/parts/table-columns";
 
 interface Props {
   expenses: Expenses;
@@ -68,12 +65,12 @@ const ExpenseTable = ({
   return (
     <>
       <Table
-        {...tableProps(EXPENSE_COLUMNS)}
+        {...tableColumnsProps(EXPENSE_COLUMNS)}
         footer={footer}
         loading={loading}
         stickyHeader
       >
-        <ColumnsHead columns={EXPENSE_COLUMNS} />
+        <TableColumnsHead columns={EXPENSE_COLUMNS} />
         <TableBody>
           {optimisticExpenses.length === 0 && <TableEmpty colSpan={7} />}
           {optimisticExpenses.map(
@@ -86,19 +83,17 @@ const ExpenseTable = ({
                 <TableRow
                   key={id ?? no}
                   id={`row-${id}`}
-                  className={
-                    saved.highlightedId === id ? savedStyle.saved : undefined
-                  }
+                  highlighted={saved.highlightedId === id}
                 >
-                  <TableCell data-mobile="hide">{no}</TableCell>
-                  <TableCell data-mobile="title">{description}</TableCell>
-                  <TableCell align="end" data-mobile="amount">
+                  <TableCell mobile="hide">{no}</TableCell>
+                  <TableCell mobile="title">{description}</TableCell>
+                  <TableCell align="end" mobile="amount">
                     <Amount value={amount} />
                   </TableCell>
-                  <TableCell data-mobile="date">{paymentDate}</TableCell>
-                  <TableCell data-mobile="attribute">{attributeName}</TableCell>
-                  <TableCell data-mobile="category">{category}</TableCell>
-                  <TableCell data-mobile="actions">
+                  <TableCell mobile="date">{paymentDate}</TableCell>
+                  <TableCell mobile="attribute">{attributeName}</TableCell>
+                  <TableCell mobile="category">{category}</TableCell>
+                  <TableCell mobile="actions">
                     {id && (
                       <TableActions
                         onEdit={() => onEdit(id)}

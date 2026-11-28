@@ -1,4 +1,4 @@
-import { ButtonLink, PlusIcon } from "@home-expense/ui";
+import { ButtonLink, PlusIcon, TableError } from "@home-expense/ui";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import type { ExpenseAttributes } from "@/core/expense-attribute";
@@ -7,10 +7,7 @@ import ExpenseAttributeTable from "@/ui/parts/expense-attribute-table";
 import ListFrame from "@/ui/parts/list-frame";
 import layout from "@/ui/parts/list-layout.module.css";
 import { LoadFailed } from "@/ui/parts/load-failed";
-import {
-  ErrorTable,
-  EXPENSE_ATTRIBUTE_COLUMNS,
-} from "@/ui/parts/table-columns";
+import { EXPENSE_ATTRIBUTE_COLUMNS } from "@/ui/parts/table-columns";
 
 interface Props {
   category: string;
@@ -33,9 +30,9 @@ const ExpenseAttribute = ({ category, list, savedId }: Props): ReactElement => (
       </div>
     </div>
     {list === null ? (
-      <ErrorTable columns={EXPENSE_ATTRIBUTE_COLUMNS}>
+      <TableError columns={EXPENSE_ATTRIBUTE_COLUMNS}>
         <LoadFailed />
-      </ErrorTable>
+      </TableError>
     ) : (
       <ExpenseAttributeTable
         savedId={savedId}

@@ -1,4 +1,4 @@
-import { ButtonLink, PlusIcon } from "@home-expense/ui";
+import { ButtonLink, PlusIcon, TableError } from "@home-expense/ui";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import type { Incomes } from "@/core/income";
@@ -8,7 +8,7 @@ import ListFrame from "@/ui/parts/list-frame";
 import layout from "@/ui/parts/list-layout.module.css";
 import { LoadFailed } from "@/ui/parts/load-failed";
 import PaginationComponent from "@/ui/parts/pagination-component";
-import { ErrorTable, INCOME_COLUMNS } from "@/ui/parts/table-columns";
+import { INCOME_COLUMNS } from "@/ui/parts/table-columns";
 import YearFilter from "@/ui/parts/year-filter";
 
 interface Props {
@@ -32,9 +32,9 @@ const Income = ({ list, year, savedId }: Props): ReactElement => (
       </div>
     </div>
     {list === null ? (
-      <ErrorTable columns={INCOME_COLUMNS}>
+      <TableError columns={INCOME_COLUMNS}>
         <LoadFailed />
-      </ErrorTable>
+      </TableError>
     ) : (
       <IncomeTable
         savedId={savedId}

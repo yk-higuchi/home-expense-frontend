@@ -6,7 +6,9 @@ import {
   Table,
   TableBody,
   TableCell,
+  TableColumnsHead,
   TableRow,
+  tableColumnsProps,
 } from "@home-expense/ui";
 import type { ReactElement } from "react";
 import {
@@ -17,11 +19,7 @@ import {
 import BalanceChart from "@/ui/parts/balance-chart";
 import { LoadFailed } from "@/ui/parts/load-failed";
 import PeriodFilterFrame from "@/ui/parts/period-filter-frame";
-import {
-  ANNUAL_COLUMNS,
-  ColumnsHead,
-  tableProps,
-} from "@/ui/parts/table-columns";
+import { ANNUAL_COLUMNS } from "@/ui/parts/table-columns";
 import style from "./annual-report.module.css";
 
 interface Props {
@@ -61,8 +59,13 @@ const AnnualReport = ({ year, report }: Props): ReactElement => {
       </SummaryList>
       <BalanceChart title="月別の推移" points={series} showTable={false} />
       <Card title="月別の収支">
-        <Table variant="plain" {...tableProps(ANNUAL_COLUMNS)}>
-          <ColumnsHead columns={ANNUAL_COLUMNS} />
+        <Table
+          variant="plain"
+          {...tableColumnsProps(ANNUAL_COLUMNS)}
+          layout="fit"
+          className={style.monthly}
+        >
+          <TableColumnsHead columns={ANNUAL_COLUMNS} />
           <TableBody>
             {series.map((point) => (
               <TableRow key={point.from}>

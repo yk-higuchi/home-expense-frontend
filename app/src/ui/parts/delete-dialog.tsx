@@ -1,6 +1,12 @@
 "use client";
 
-import { Button, Dialog, ErrorMessage, SubmitButton } from "@home-expense/ui";
+import {
+  Button,
+  DetailList,
+  Dialog,
+  ErrorMessage,
+  SubmitButton,
+} from "@home-expense/ui";
 import { type ReactElement, Suspense, use, useOptimistic } from "react";
 import type {
   DeleteRequest,
@@ -8,7 +14,6 @@ import type {
   DeleteTargetResult,
 } from "@/core/delete-target";
 import type { FormState } from "@/core/form/form-state";
-import style from "./delete-dialog.module.css";
 
 interface Props {
   request: DeleteRequest | null;
@@ -34,14 +39,7 @@ const Details = ({
   return (
     <>
       <input type="hidden" name="version" value={loaded.target.version} />
-      <dl className={style.details}>
-        {loaded.target.details.map(({ label, value }) => (
-          <div key={label} className={style.detail}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <DetailList items={loaded.target.details} />
     </>
   );
 };
@@ -107,10 +105,7 @@ const DeleteDialog = ({
     >
       <input type="hidden" name={idFieldName} value={request?.id ?? ""} />
       {request !== null && (
-        <Suspense
-          key={request.id}
-          fallback={<p className={style.loading}>読み込み中…</p>}
-        >
+        <Suspense key={request.id} fallback={<DetailList loading />}>
           <Details result={request.result} />
         </Suspense>
       )}

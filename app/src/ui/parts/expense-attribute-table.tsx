@@ -2,13 +2,16 @@
 
 import {
   DragHandle,
+  SortableRowActions,
   SortableStatus,
   Table,
   TableBody,
   TableCell,
+  TableColumnsHead,
   TableEmpty,
   TableRow,
   Toast,
+  tableColumnsProps,
   useSortableList,
   useToast,
 } from "@home-expense/ui";
@@ -25,16 +28,10 @@ import {
   useOptimisticReorder,
 } from "@/ui/hooks/use-optimistic-reorder";
 import { useSavedHighlight } from "@/ui/hooks/use-saved-highlight";
-import AttributeRowActions from "@/ui/parts/attribute-row-actions";
 import DeleteDialog from "@/ui/parts/delete-dialog";
 import { useListNavigation } from "@/ui/parts/list-frame";
 import { usePageTransition } from "@/ui/parts/page-transition";
-import savedStyle from "@/ui/parts/saved-row.module.css";
-import {
-  ColumnsHead,
-  EXPENSE_ATTRIBUTE_COLUMNS,
-  tableProps,
-} from "@/ui/parts/table-columns";
+import { EXPENSE_ATTRIBUTE_COLUMNS } from "@/ui/parts/table-columns";
 
 interface Props {
   category: string;
@@ -85,11 +82,11 @@ const ExpenseAttributeTable = ({
   return (
     <>
       <Table
-        {...tableProps(EXPENSE_ATTRIBUTE_COLUMNS)}
+        {...tableColumnsProps(EXPENSE_ATTRIBUTE_COLUMNS)}
         loading={loading}
         stickyHeader
       >
-        <ColumnsHead columns={EXPENSE_ATTRIBUTE_COLUMNS} />
+        <TableColumnsHead columns={EXPENSE_ATTRIBUTE_COLUMNS} />
         <TableBody>
           {rows.length === 0 && <TableEmpty colSpan={5} />}
           {rows.map((row, index) => (
@@ -97,24 +94,17 @@ const ExpenseAttributeTable = ({
               key={row.id ?? index}
               {...rowProps(row)}
               id={`row-${row.id}`}
-              className={
-                [
-                  rowProps(row).className,
-                  saved.highlightedId === row.id && savedStyle.saved,
-                ]
-                  .filter(Boolean)
-                  .join(" ") || undefined
-              }
+              highlighted={saved.highlightedId === row.id}
             >
-              <TableCell data-mobile="handle">
+              <TableCell mobile="handle">
                 <DragHandle {...handleProps(row)} />
               </TableCell>
-              <TableCell data-mobile="hide">{index + 1}</TableCell>
-              <TableCell data-mobile="name">{row.name}</TableCell>
-              <TableCell data-mobile="hide">{row.category}</TableCell>
-              <TableCell data-mobile="menu">
-                <AttributeRowActions
-                  name={row.name}
+              <TableCell mobile="hide">{index + 1}</TableCell>
+              <TableCell mobile="name">{row.name}</TableCell>
+              <TableCell mobile="hide">{row.category}</TableCell>
+              <TableCell mobile="menu">
+                <SortableRowActions
+                  label={row.name}
                   canMoveUp={canMove(row, -1)}
                   canMoveDown={canMove(row, 1)}
                   onMoveUp={() => moveBy(row, -1)}

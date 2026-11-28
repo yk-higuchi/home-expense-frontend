@@ -23,3 +23,13 @@
     transition: none;
   }
 }
+
+.monthly {
+  --month-width: 80px;
+}
+
+@media (width <= 767px) {
+  .monthly {
+    --month-width: 64px;
+  }
+}

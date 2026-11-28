@@ -106,11 +106,11 @@ API のリクエスト・レスポンスは、バックエンドが OpenAPI か�
 ### 画面の枠（`dashboard-layout`）
 
 - 幅 768〜1279px（タブレット）では、画面の外側の余白を 32px から 16px に、本文の余白（`--padding-page`）を 24px から 16px に詰める。表に使える幅を広げるため。`--padding-page` は本文（`.content`）の上で上書きするので、本文の余白を使う年月の選択の固定（`list-layout.module.css` の `sticky`）もそのまま合う。
-- 表の最小幅は表ごとに、列の定義（`ui/parts/table-columns.tsx`）から計算して `--table-min-width` に渡す。幅の決まった列の合計に、説明・属性名など幅の決まっていない列を 1 列 100px（年間レポートの金額の列は 128px）として足す。操作の列とつまみの列の幅はタッチの端末で広がるので、CSS 変数（`--row-actions-width`・`--reorder-actions-width`・`--handle-width`、`table-columns.module.css`）にして、列の幅と最小幅の両方で使う。マウスでは支出 720・収入 624・支出属性 478・収入属性 382・年間レポート 464px、タッチの端末では支出 740・収入 644・支出属性 566・収入属性 470px。一律の 880px だと、iPad の横向き（1180px）でも列に余裕があるのに横スクロールが出ていた。
-- 幅 767px 以下では、表を横にスクロールさせず、見せ方を変える（`table-columns.module.css`、列の定義の `mobile`）。セルには `data-mobile` で役割を付け、CSS グリッドで並べ替える。表の作り（読み上げの行・列・見出し）はそのままにし、見出しの行は見た目だけ隠す。
+- 表の最小幅は表ごとに、列の定義（`ui/parts/table-columns.tsx`）から `@home-expense/ui` の `tableColumnsProps` で計算して `--table-min-width` に渡す。幅の決まった列の合計に、説明・属性名など幅の決まっていない列を 1 列 100px（年間レポートの金額の列は 128px）として足す。操作の列とつまみの列の幅はタッチの端末で広がるので、CSS 変数（`--row-actions-width`・`--reorder-actions-width`・`--handle-width`。部品の `Table` が決め、列の定義では `tableColumnWidth` で指す）にして、列の幅と最小幅の両方で使う。マウスでは支出 720・収入 624・支出属性 478・収入属性 382・年間レポート 464px、タッチの端末では支出 740・収入 644・支出属性 566・収入属性 470px。一律の 880px だと、iPad の横向き（1180px）でも列に余裕があるのに横スクロールが出ていた。
+- 幅 767px 以下では、表を横にスクロールさせず、見せ方を変える（部品の `Table` の `layout` と、`TableCell` の `mobile`。`tableColumnsProps` が列の定義の `mobile` から `layout` を決める）。セルには `data-mobile` で役割を付け、CSS グリッドで並べ替える。表の作り（読み上げの行・列・見出し）はそのままにし、見出しの行は見た目だけ隠す。
   - 支出・収入（`.stacked`）：1 行を 2 段にする。1 段目に説明と金額、2 段目に日付・属性名・分類を「・」でつないで小さい文字（`--text-caption-size`）で出し、右に編集・削除。No. は出さない。2 段目は 1 行で、長い属性名は「…」で切る。「・」は読み上げない（`content: "・" / ""`）。
-  - 支出属性・収入属性（`.compact`）：つまみ・属性名・「…」のメニュー（`@home-expense/ui` の `ActionMenu`、`ui/parts/attribute-row-actions.tsx`）の 1 段にする。上へ移動・下へ移動・編集・削除はメニューにまとめる（4 つのボタンで 222px あり、画面に入らないため）。No. と分類（絞り込みで分かる）は出さない。幅 768px 以上では今までどおり 4 つのボタンを並べる。
-  - 年間レポート（`.fit`）：金額の列の最小幅をやめて中身の幅にし、月の列を 80px から 64px（`--month-width`）に、セルの左右を 4px、文字を小さくする。12 か月を縦に比べられるよう表のまま残す。
+  - 支出属性・収入属性（`.compact`）：つまみ・属性名・「…」のメニュー（`@home-expense/ui` の `SortableRowActions` が、幅で `ReorderButtons`・`TableActions` と `ActionMenu` を切り替える）の 1 段にする。上へ移動・下へ移動・編集・削除はメニューにまとめる（4 つのボタンで 222px あり、画面に入らないため）。No. と分類（絞り込みで分かる）は出さない。幅 768px 以上では今までどおり 4 つのボタンを並べる。
+  - 年間レポート（`.fit`）：金額の列の最小幅をやめて中身の幅にし、月の列を 80px から 64px（`--month-width`、`annual-report.module.css` の `.monthly`）に、セルの左右を 4px、文字を小さくする。12 か月を縦に比べられるよう表のまま残す。
   - 表の最小幅（`--table-min-width`）は使わない。読み込み中の表とエラーの表も同じ並びにする（エラーの行は幅いっぱい）。
 - PC では本文（`main`）の中だけがスクロールする。ページの切り替えの層（`page-transition.module.css` の `.stack`）は、高さを `min-height: 100%` にする。`height: 100%` にすると、中身がその外にはみ出し、本文の下の余白がスクロールの最後に付かない（Chrome はスクロールの末尾に、本文の直接の子の下端で余白を足すため）。
 - HOME（PC）は、ページの高さを本文に合わせて内訳だけをスクロールさせるため、`height: 0; min-height: 100%` にする。中身の高さで本文が伸びないようにするため。
@@ -238,7 +238,7 @@ release-please は `GITHUB_TOKEN` で動かす。`GITHUB_TOKEN` で作った PR�
 - 削除で最後のページが空になったときの前のページへの移動は、表の中で行う（`ui/hooks/use-empty-page-fallback.ts`）。サーバーの `redirect` にすると、削除の結果を受け取る前に画面が移り、「削除しました」のトーストが出ない。
 - `app/loading.tsx` は置かない。置くと、サーバーは先に読み込み中の画面を返し、内容をあとから JavaScript で差し込む（ストリーミング）ため、JavaScript を切ったブラウザでは内容が表示されない。置かないことで、サーバーはデータを揃えてから完成した HTML を返す。
 - 代わりに、画面を移るあいだは移動先の画面の枠（スケルトン）を出す。レイアウト全体を `PageTransition`（`ui/parts/page-transition.tsx`）で包み、中の `/` で始まるリンクのクリック（サイドバー・「追加」など）を受け取って、`useTransition` の中で移動する。表の「編集」も `usePageTransition` の `navigate` で移動する。
-  - 移動先の枠は `ui/skeletons.tsx` の `skeletonFor(URL)` が返す。表の見出しは `ui/parts/table-columns.tsx` の列の定義を本物の表と共有する。
+  - 移動先の枠は `ui/skeletons.tsx` の `skeletonFor(URL)` が返す。表の見出しは `ui/parts/table-columns.tsx` の列の定義を本物の表と共有する（`@home-expense/ui` の `TableSkeleton`）。
   - 移動が 200ms 以内に終われば枠は出さない（CSS の `animation-delay` で、200ms たってから今の画面を隠して枠を見せる）。速い移動でちらつかないため。枠は静止させる（明滅しない）。
   - 移動中はサイドバーの選択も移動先に合わせる。
   - ページ送り（`data-list-link`）は対象外。一覧の中の移動なので、`ListFrame` が表を薄くする。
@@ -250,14 +250,14 @@ release-please は `GITHUB_TOKEN` で動かす。`GITHUB_TOKEN` で作った PR�
   - `load` は Next.js の内部の例外（`redirect`・`notFound` など）を `unstable_rethrow` でそのまま投げ直す。
 - 編集画面は、API が 404 を返したら `notFound()` にする（`load(…, { notFoundOn404: true })`）。各 `[id]/not-found.tsx` が「この支出は見つかりませんでした」と一覧へのリンクを出す。存在しない URL は `app/not-found.tsx`。
 - `app/error.tsx` は、どこにも当てはまらないエラーの最後の受け皿（文言は「予期せぬエラーが発生しました」）。
-  - Next.js は、エラーの画面をすぐ出せるよう、`error.tsx` が使う CSS（`state.module.css`・`page-heading.module.css`・`LoadError.module.css`、約 1.1KB）を全ページで `<link rel="preload" as="style">` で先読みする。エラーが起きない限り使われないため、ブラウザのコンソールに「preloaded using link preload but not used within a few seconds」と警告が出る。`as` の指定は正しく、表示にも影響しないので、そのままにする（[Next.js の議論 #49607](https://github.com/vercel/next.js/discussions/49607)）。消すには `error.tsx` から CSS Modules をなくす必要があり、`LoadError` の見た目を二重に持つことになるため、しない。
+  - Next.js は、エラーの画面をすぐ出せるよう、`error.tsx` が使う CSS（`state.module.css`・`VisuallyHidden.module.css`・`LoadError.module.css`、約 1.1KB）を全ページで `<link rel="preload" as="style">` で先読みする。エラーが起きない限り使われないため、ブラウザのコンソールに「preloaded using link preload but not used within a few seconds」と警告が出る。`as` の指定は正しく、表示にも影響しないので、そのままにする（[Next.js の議論 #49607](https://github.com/vercel/next.js/discussions/49607)）。消すには `error.tsx` から CSS Modules をなくす必要があり、`LoadError` の見た目を二重に持つことになるため、しない。
 
 ## アクセシビリティ（WCAG 2.2 AA）
 
-- 各ページに見えない `h1`（ページ名）を置く（`ui/parts/page-heading.tsx` の `withHeading`）。カードの見出しは `h2`。
+- 各ページに見えない `h1`（ページ名）を置く（`ui/parts/page-heading.tsx` の `withHeading`。見た目を隠すのは `@home-expense/ui` の `VisuallyHidden`）。カードの見出しは `h2`。
 - 画面の先頭に「本文へ移動」のリンクを置く（Tab で最初に現れ、`main#main` にフォーカスを移す）。
 - 幅 1079px 以下では 1 列にし、サイドバーはナビバーの「メニュー」のボタン（`aria-expanded`）で開閉する（`ui/parts/site-menu.tsx`）。メニューの中のリンクを押すか、メニューの外を押すか、Esc で閉じる（Esc ではボタンにフォーカスを戻す）。幅 767px 以下では本文の上に開き、幅 768〜1079px（タブレットの縦向き、1024×768 など）では本文に重ねて左に開く（画面の上下 16px を空けた高さ）。1079px 以下でたたむのは、支出の表（タッチの端末で最小 740px）がサイドバー（242px）と並んで収まらないため。開閉は保存しない。表は横にスクロールさせず、スマートフォン用の並びにする（上の「一覧」）。
-- 幅 1279px 以下とタッチの端末では、ヘッダー（メニューのボタン）が画面から見えなくなるまでスクロールすると（スマホでは約 74px）、右下（端から 16px）に「ページの先頭へ」の丸いボタン（44×44px）を出す（`ui/parts/back-to-top.tsx`）。スマホは画面全体がスクロールしてヘッダーも絞り込みも留めないので、長い一覧の下からメニューや絞り込みに戻りやすくするため。押すと先頭までなめらかにスクロールし（動きを減らす設定ではすぐ移る）、フォーカスを本文の先頭に移す。トーストが出ている間は、重ならないようトーストの高さの分だけ上にずらす（`body:has(output[popover]:popover-open)`）。ヘッダーが見えているかは IntersectionObserver で見る（スクロールのたびに計算しない）。メニューに手が届かなくなった時点で出すため。タブレット（幅 1279px 以下、またはタッチの端末）でも、ページ全体がスクロールするので出す。PC では本文の中だけがスクロールし、絞り込みも留めるので出さない。表は横にスクロールさせず、スマートフォン用の並びにする（上の「一覧」）。
+- 幅 1279px 以下とタッチの端末では、ヘッダー（メニューのボタン）が画面から見えなくなるまでスクロールすると（スマホでは約 74px）、右下（端から 16px）に「ページの先頭へ」の丸いボタン（44×44px）を出す（`@home-expense/ui` の `BackToTop`）。スマホは画面全体がスクロールしてヘッダーも絞り込みも留めないので、長い一覧の下からメニューや絞り込みに戻りやすくするため。押すと先頭までなめらかにスクロールし（動きを減らす設定ではすぐ移る）、フォーカスを本文の先頭に移す。トーストが出ている間は、重ならないようトーストの高さの分だけ上にずらす（`body:has(output[popover]:popover-open)`）。ヘッダーが見えているかは IntersectionObserver で見る（スクロールのたびに計算しない）。メニューに手が届かなくなった時点で出すため。タブレット（幅 1279px 以下、またはタッチの端末）でも、ページ全体がスクロールするので出す。PC では本文の中だけがスクロールしてヘッダーが見えたままなので、出ない（幅の条件は持たず、ヘッダーが見えなくなったかだけで決める）。表は横にスクロールさせず、スマートフォン用の並びにする（上の「一覧」）。
 
 ## テスト
 

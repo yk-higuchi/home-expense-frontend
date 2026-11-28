@@ -1,11 +1,11 @@
+import { VisuallyHidden } from "@home-expense/ui";
 import type { ReactElement, ReactNode } from "react";
-import style from "@/ui/parts/page-heading.module.css";
 
 export const PageHeading = ({
   children,
 }: {
   children: ReactNode;
-}): ReactElement => <h1 className={style.heading}>{children}</h1>;
+}): ReactElement => <VisuallyHidden as="h1">{children}</VisuallyHidden>;
 
 export const withHeading =
   <P,>(

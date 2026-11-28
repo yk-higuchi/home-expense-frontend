@@ -1,4 +1,4 @@
-import { ButtonLink, PlusIcon } from "@home-expense/ui";
+import { ButtonLink, PlusIcon, TableError } from "@home-expense/ui";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import type { IncomeAttributes } from "@/core/income-attribute";
@@ -6,7 +6,7 @@ import IncomeAttributeTable from "@/ui/parts/income-attribute-table";
 import ListFrame from "@/ui/parts/list-frame";
 import layout from "@/ui/parts/list-layout.module.css";
 import { LoadFailed } from "@/ui/parts/load-failed";
-import { ErrorTable, INCOME_ATTRIBUTE_COLUMNS } from "@/ui/parts/table-columns";
+import { INCOME_ATTRIBUTE_COLUMNS } from "@/ui/parts/table-columns";
 
 interface Props {
   list: { incomeAttributes: IncomeAttributes; version: string } | null;
@@ -25,9 +25,9 @@ const IncomeAttribute = ({ list, savedId }: Props): ReactElement => (
       </ButtonLink>
     </div>
     {list === null ? (
-      <ErrorTable columns={INCOME_ATTRIBUTE_COLUMNS}>
+      <TableError columns={INCOME_ATTRIBUTE_COLUMNS}>
         <LoadFailed />
-      </ErrorTable>
+      </TableError>
     ) : (
       <IncomeAttributeTable
         savedId={savedId}
