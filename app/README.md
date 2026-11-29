@@ -125,6 +125,10 @@ API のリクエスト・レスポンスは、バックエンドが OpenAPI か�
 - `reactCompiler`: 再レンダーの最適化を React Compiler に任せる（`useCallback`・`useMemo` を手で書かない）。
 - フォントは next/font で取得して自前で配信する（Google のサーバーには取りに行かない）。CSS 変数 `--font-noto-sans-jp` を `<html>` に定義し、`tokens.css` の `--font-family-base` から使う。
 
+## 部品の見た目を変えるとき
+
+- アプリの CSS は `@layer` に入れない。部品の CSS は `@layer ui` に入っているので、部品に `className` を渡して見た目を変えると、セレクタの強さや CSS を読み込む順番に関係なくアプリの指定が勝つ（`packages/ui/README.md` の「CSS の層」）。例：スマホでサイドメニューを幅いっぱいにする `site-menu.module.css` の `.menu > *` は、部品の `SideBar` の幅 242px と同じ強さのセレクタだが、層によって必ず勝つ。
+
 ## 画面の幅
 
 - 画面全体（サイドバーとメイン）の幅は最大 1440px で、それより広い画面では中央に置く（左右は背景色）。Figma の画面の幅（1440px）と同じで、広い画面でも表や合計の行が間延びしない。

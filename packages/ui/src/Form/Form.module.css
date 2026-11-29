@@ -1,18 +1,22 @@
-.formStyle {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-section);
-  width: 100%;
-  max-width: 652px;
-  margin: 0 auto;
-}
+@layer reset, ui;
 
-.actions {
-  display: flex;
-  gap: var(--gap-inline);
-}
+@layer ui {
+  .formStyle {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-section);
+    width: 100%;
+    max-width: 652px;
+    margin: 0 auto;
+  }
 
-.action {
-  flex: 1;
+  .actions {
+    display: flex;
+    gap: var(--gap-inline);
+  }
+
+  .action {
+    flex: 1;
+  }
 }
