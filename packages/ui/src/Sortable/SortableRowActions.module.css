@@ -1,19 +1,23 @@
-.desktop {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-inline);
-}
+@layer reset, ui;
 
-.mobile {
-  display: none;
-}
-
-@container style(--viewport: mobile) {
+@layer ui {
   .desktop {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: var(--gap-inline);
   }
 
   .mobile {
-    display: inline-flex;
+    display: none;
+  }
+
+  @container style(--viewport: mobile) {
+    .desktop {
+      display: none;
+    }
+
+    .mobile {
+      display: inline-flex;
+    }
   }
 }

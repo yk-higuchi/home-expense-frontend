@@ -1,61 +1,65 @@
-.wrap {
-  position: relative;
-}
+@layer reset, ui;
 
-.toggle {
-  position: absolute;
-  top: 50%;
-  right: var(--space-100);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-200);
-  background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-  translate: 0 -50%;
-  transition: background-color 120ms ease;
-}
+@layer ui {
+  .wrap {
+    position: relative;
+  }
 
-.toggle:disabled {
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.toggle:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-focus-ring);
-  outline-offset: calc(var(--focus-ring-width) * -1);
-}
-
-.toggle:hover:not(:disabled) {
-  background-color: var(--color-interactive-hover);
-}
-
-.toggle:active:not(:disabled) {
-  background-color: var(--color-interactive-active);
-}
-
-.input {
-  padding-right: calc(var(--space-100) + 32px + var(--space-100));
-}
-
-.popover {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  border: none;
-  background: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .toggle {
-    transition: none;
+    position: absolute;
+    top: 50%;
+    right: var(--space-100);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-200);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    translate: 0 -50%;
+    transition: background-color 120ms ease;
+  }
+
+  .toggle:disabled {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .toggle:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus-ring);
+    outline-offset: calc(var(--focus-ring-width) * -1);
+  }
+
+  .toggle:hover:not(:disabled) {
+    background-color: var(--color-interactive-hover);
+  }
+
+  .toggle:active:not(:disabled) {
+    background-color: var(--color-interactive-active);
+  }
+
+  .input {
+    padding-right: calc(var(--space-100) + 32px + var(--space-100));
+  }
+
+  .popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: none;
+    background: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toggle {
+      transition: none;
+    }
   }
 }

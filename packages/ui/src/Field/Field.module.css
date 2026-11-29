@@ -1,95 +1,99 @@
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-200);
-  min-width: var(--size-control-min);
-  font-family: var(--font-family-base);
-}
+@layer reset, ui;
 
-.label {
-  color: var(--color-text);
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-line-height);
-}
+@layer ui {
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    min-width: var(--size-control-min);
+    font-family: var(--font-family-base);
+  }
 
-.description {
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-line-height);
-}
+  .label {
+    color: var(--color-text);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+  }
 
-.field:has(.control:disabled) .label,
-.field:has(.control:disabled) .description {
-  color: var(--color-text-disabled);
-}
+  .description {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+  }
 
-.field:has(.control[data-skeleton]) .label {
-  color: var(--color-text);
-}
+  .field:has(.control:disabled) .label,
+  .field:has(.control:disabled) .description {
+    color: var(--color-text-disabled);
+  }
 
-.error {
-  margin: 0;
-  color: var(--color-danger);
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-line-height);
-}
+  .field:has(.control[data-skeleton]) .label {
+    color: var(--color-text);
+  }
 
-.control {
-  box-sizing: border-box;
-  width: 100%;
-  height: var(--size-control);
-  margin: 0;
-  padding: 0 var(--padding-control-x);
-  border: var(--border-width) solid var(--color-input-border);
-  border-radius: var(--radius-200);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--text-body-size);
-  line-height: normal;
-  transition:
-    border-color 120ms ease,
-    box-shadow 120ms ease;
-}
+  .error {
+    margin: 0;
+    color: var(--color-danger);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line-height);
+  }
 
-.control:disabled {
-  border-color: var(--color-disabled-border);
-  background-color: var(--color-disabled-bg);
-  color: var(--color-text-disabled);
-}
-
-.control[data-skeleton]:disabled {
-  border-color: var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-disabled);
-  cursor: progress;
-  cursor: not-allowed;
-}
-
-.control[aria-invalid="true"] {
-  border-color: var(--color-danger);
-}
-
-.control:focus {
-  border-color: var(--color-focus-ring);
-  outline: var(--focus-ring-width) solid transparent;
-  box-shadow: inset 0 0 0 calc(var(--focus-ring-width) - var(--border-width))
-    var(--color-focus-ring);
-}
-
-.control[aria-invalid="true"]:focus {
-  border-color: var(--color-danger);
-  box-shadow: inset 0 0 0 calc(var(--focus-ring-width) - var(--border-width))
-    var(--color-danger);
-}
-
-.control:hover:not(:disabled, :focus, [aria-invalid="true"]) {
-  border-color: var(--color-input-border-hover);
-}
-
-@media (prefers-reduced-motion: reduce) {
   .control {
-    transition: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--size-control);
+    margin: 0;
+    padding: 0 var(--padding-control-x);
+    border: var(--border-width) solid var(--color-input-border);
+    border-radius: var(--radius-200);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--text-body-size);
+    line-height: normal;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .control:disabled {
+    border-color: var(--color-disabled-border);
+    background-color: var(--color-disabled-bg);
+    color: var(--color-text-disabled);
+  }
+
+  .control[data-skeleton]:disabled {
+    border-color: var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text-disabled);
+    cursor: progress;
+    cursor: not-allowed;
+  }
+
+  .control[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  .control:focus {
+    border-color: var(--color-focus-ring);
+    outline: var(--focus-ring-width) solid transparent;
+    box-shadow: inset 0 0 0 calc(var(--focus-ring-width) - var(--border-width))
+      var(--color-focus-ring);
+  }
+
+  .control[aria-invalid="true"]:focus {
+    border-color: var(--color-danger);
+    box-shadow: inset 0 0 0 calc(var(--focus-ring-width) - var(--border-width))
+      var(--color-danger);
+  }
+
+  .control:hover:not(:disabled, :focus, [aria-invalid="true"]) {
+    border-color: var(--color-input-border-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .control {
+      transition: none;
+    }
   }
 }
