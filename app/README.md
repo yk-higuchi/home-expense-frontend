@@ -141,6 +141,21 @@ API のリクエスト・レスポンスは、バックエンドが OpenAPI か�
 - 条件は組み合わせて書く（例：タブレットだけ ＝ `style(--layout-scroll: page) and style(--viewport: wide)`）。スマホの境目（767px）は部品と同じ値を使うため、アプリでは数字を書かず `--viewport` を見る。
 - Figma には、どの状態の画面も 1920・1440・1024・390 の 4 つの幅で置いている。画面の幅ごとのデザインとコードが一致していることは、`e2e/app/design-screens.spec.ts` で寸法を照合して確かめる（`design-screens/README.md`）。
 
+## 対応するブラウザ（`.browserslistrc`）
+
+- 対応するのは Chrome・Edge・Android の Chrome 117 以上、Safari・iOS Safari 18 以上、Firefox 151 以上。リポジトリのルートの `.browserslistrc` に書き、Next.js の変換（JavaScript と CSS）と Stylelint の検査が同じ範囲を読む。
+- 範囲は、実際に使っている機能のうち一番新しいものに合わせている。利用者の割合（`> 0.5%` など）で決めると、使っている機能と合わないまま範囲が変わるため。
+
+  | 機能                                                               | 決めているブラウザ                       |
+  | ------------------------------------------------------------------ | ---------------------------------------- |
+  | コンテナのスタイルクエリ（`@container style(--viewport: mobile)`） | Safari・iOS Safari 18、Firefox 151       |
+  | subgrid（`BarList`）                                               | Chrome・Edge 117                         |
+  | popover（トースト・メニュー・プルダウン）                          | Chrome・Edge 114、Safari 17、Firefox 125 |
+
+- Cookie Store API（サイドメニューを隠したかの保存）は Safari 18.4・Firefox 140 からだが、使えなければ保存しないだけで、範囲を決める機能には入れない。
+- CSS は Stylelint の `stylelint-no-unsupported-browser-features` で、範囲のブラウザが対応していない機能を使うとエラーにする。一部だけ対応（caniuse の「partial」）は数えない。スタイルクエリが「partial」なのは CSS 変数以外を条件にする使い方が未対応なためで、CSS 変数だけを使うこのアプリには当たらない。次の機能は、対応していない端末では要らないので検査から外す：`cursor`（iOS はポインターがない）、`touch-action`（macOS の Safari はタッチがない）、`text-size-adjust`（文字を拡大しないデスクトップのブラウザ）。
+- JavaScript と HTML の機能は検査する仕組みがない（Biome にない）。新しい API を使うときは、caniuse でこの範囲に入っているかを確かめ、入っていなければ使えないときの動き（上の Cookie Store API のように）を決める。範囲を変えたら、この節も直す。
+
 ## コンテナのイメージと CI
 
 - イメージのビルドの文脈は、リポジトリのルート（pnpm のワークスペース全体）にする。
