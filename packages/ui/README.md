@@ -35,6 +35,15 @@ pnpm fix              # Biome と Stylelint の自動修正
   - 「ページの先頭へ」（`BackToTop`）。`watch` の要素（既定は `header`）が見えなくなると出す。ページ全体がスクロールしないときは出ないので、幅の条件は持たない。
   - 項目と値の並び（`DetailList`）、フォームの枠（`Form`・`FormLayout`）と下のボタン（`FormActions`。リンクの部品は props で受け取る）、見た目だけ隠す `VisuallyHidden`。
 
+## CSS の層（`@layer`）
+
+- 部品の `.module.css` は、すべて `@layer ui { … }` で包む。使う側（アプリ）の CSS は層に入れない。層に入っていないスタイルは、セレクタの強さや読み込む順番に関係なく、層の中のスタイルに勝つ。そのため、使う側が `className` で部品の見た目を変えるとき、部品より強いセレクタを書かなくても必ず使う側が勝つ。優先順位は `reset`（`reset.css`）< `ui`（部品）< 使う側。
+- 層の順番は、その層の名前が最初に出てきた順で決まる。Next.js では CSS を読み込む順番が決まっておらず（実際に、開発サーバーでは部品の CSS が `reset.css` より先に届く）、`ui` が先に出ると `reset` が部品に勝ってしまう。そのため、部品のどの `.module.css` も、先頭に `@layer reset, ui;` を書いて順番を決める。
+- 包み忘れは `pnpm lint:layers`（`scripts/check-layers.mjs`）で見つける。先頭の `@layer reset, ui;` と、その後の 1 つの `@layer ui { … }` の外にスタイルがあればエラーにする。
+- `tokens.css`・`media.css` は層に入れない。`:root` の変数を決めるだけで、使う側は要素の上で変数を上書きするため、層の順番は関係しない。
+- 層の中の `!important` は、層の外の `!important` に勝つ（ふつうの指定と順番が逆になる）。部品では `!important` を使わない。
+- CSS Modules は、クラス名を書き換えるが、層の名前は書き換えない（Next.js と Storybook の両方で、ビルドした CSS で確かめた）。
+
 ## 画面の幅の境目（`media.css`）
 
 - 幅の境目の数字は、部品では `src/media.css` の 1 か所だけに書く。`@media (width <= 767px)` のときに `:root` の `--viewport` を `mobile` にし（ほかは `wide`）、各部品は `@container style(--viewport: mobile)` で見せ方を切り替える。CSS 変数は `@media` の条件に書けない（`@media (width <= var(--x))` は無効）ため、境目の結果を CSS 変数に入れ、コンテナのスタイルクエリで読む。PostCSS などの変換は使わない。
