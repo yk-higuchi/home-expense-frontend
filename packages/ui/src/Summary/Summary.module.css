@@ -112,7 +112,7 @@
   margin: 0;
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .label,
   .groupLabel,
   .itemName {

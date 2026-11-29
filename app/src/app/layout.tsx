@@ -1,5 +1,6 @@
 import "@home-expense/ui/reset.css";
 import "@home-expense/ui/tokens.css";
+import "@home-expense/ui/media.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";

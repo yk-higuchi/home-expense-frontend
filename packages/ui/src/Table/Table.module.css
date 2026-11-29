@@ -99,7 +99,7 @@
   z-index: 1;
 }
 
-@media (768px <= width <= 1279px), (width >= 1280px) and (pointer: coarse) {
+@container style(--layout-scroll: page) {
   .stickyHeader > .scroll {
     overflow: visible;
   }
@@ -148,7 +148,7 @@
   }
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   table.stacked,
   table.compact {
     position: relative;

@@ -63,7 +63,7 @@
   min-height: 0;
 }
 
-@media (768px <= width <= 1279px) {
+@container style(--layout-spacing: narrow) {
   .parent {
     --layout-padding: var(--space-400);
   }
@@ -73,7 +73,7 @@
   }
 }
 
-@media (768px <= width <= 1279px), (width >= 1280px) and (pointer: coarse) {
+@container style(--layout-scroll: page) and style(--viewport: wide) {
   .parent {
     align-items: start;
     height: auto;
@@ -95,7 +95,7 @@
   }
 }
 
-@media (768px <= width <= 1079px) {
+@container style(--menu: folded) and style(--viewport: wide) {
   .parent,
   .parent:has(> [data-collapsed]) {
     grid-template-columns: minmax(0, 1fr);
@@ -110,7 +110,7 @@
   }
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .parent {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;

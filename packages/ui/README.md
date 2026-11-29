@@ -35,6 +35,16 @@ pnpm fix              # Biome と Stylelint の自動修正
   - 「ページの先頭へ」（`BackToTop`）。`watch` の要素（既定は `header`）が見えなくなると出す。ページ全体がスクロールしないときは出ないので、幅の条件は持たない。
   - 項目と値の並び（`DetailList`）、フォームの枠（`Form`・`FormLayout`）と下のボタン（`FormActions`。リンクの部品は props で受け取る）、見た目だけ隠す `VisuallyHidden`。
 
+## 画面の幅の境目（`media.css`）
+
+- 幅の境目の数字は、部品では `src/media.css` の 1 か所だけに書く。`@media (width <= 767px)` のときに `:root` の `--viewport` を `mobile` にし（ほかは `wide`）、各部品は `@container style(--viewport: mobile)` で見せ方を切り替える。CSS 変数は `@media` の条件に書けない（`@media (width <= var(--x))` は無効）ため、境目の結果を CSS 変数に入れ、コンテナのスタイルクエリで読む。PostCSS などの変換は使わない。
+- `--layout-scroll`（`frame`・`page`）は、ページ全体をスクロールさせるかをアプリから受け取るための変数。部品は「`page` なら表の見出しの行をページのスクロールで留める」とだけ持ち、どの幅・端末で `page` にするかはアプリが決める。
+- 変数は `@property` で登録し、取れる値と既定値を決めている。違う値を入れると無効になり、既定値（`wide`・`frame`）に戻る。
+- アプリと Storybook は、`tokens.css` と一緒に `media.css` を読み込む（`@home-expense/ui/media.css`）。`tokens.css` は Figma の変数と照合するので、Figma にない変数は `media.css` に置く。
+- スタイルクエリは、条件を親の要素の値で判断する。`:root` の値を子が引き継ぐので `body` から下ではどこでも使えるが、`html` 要素そのものには使えない。
+- スタイルクエリ（CSS 変数を条件にするもの）は Chrome・Edge 111、Safari・iOS Safari 18、Firefox 151 から使える。これより古いブラウザでは、スマホでも幅の広い画面の見せ方になる。
+- `@media (pointer: coarse)` と `@media (prefers-reduced-motion: …)` は数字の境目を持たないので、そのまま `@media` で書く。
+
 ## 実装メモ
 
 - Storybook の設定（`.storybook/main.ts`）では、アドオンとフレームワークを絶対パスで指定している。pnpm のモノレポでパッケージを確実に解決するため。
@@ -57,7 +67,7 @@ pnpm fix              # Biome と Stylelint の自動修正
 - 金額（`Amount`・`formatYen`）は「12,000円」と書き、￥の記号は使わない。マイナスは「−12,000円」と赤字にする。色だけに頼らず記号も付ける。
 - 金額は右寄せにして一の位をそろえ、大小を比べやすくする。表の金額の列は、見出しと中身の両方に `align="end"`（`TableHeaderCell`・`TableCell`）を付ける。集計（`SummaryRow`・`BreakdownGroup`・`BreakdownItem`）の金額は、幅 `8em` の欄の中で右に寄せ、合計と内訳で右端をそろえる。内訳はカードの内側にあるため、項目名の欄をカードの余白と枠線の分だけ狭める。幅 767px 以下では項目名を残りの幅に広げ、合計の金額の右にカードの余白と枠線の分を空ける。
 - 表（`Table`）の下の部品（`footer`。ページネーションなど）の上には区切りの線を引き、スクロールする領域の最後の行の下線は消す。横にスクロールするとき、スクロールバーが表の中に収まり、下の部品と重ならないようにするため（Safari ではスクロールバーが最後の行の下に出る）。
-- `Table` の `stickyHeader` は、親が高さを決めているときに表を縮め、表の中を縦にもスクロールさせて見出しの行を留める（下の部品は表の外に残る）。親が高さを決めていなければ、今までどおり中身の高さになる。見出しのセルを `sticky` にするため、表は `border-collapse: separate`（間隔 0）にする。`collapse` だと、セルの線が見出しと一緒に動かないため。幅 1279px 以下とタッチの端末（`@media (768px <= width <= 1279px), (width >= 1280px) and (pointer: coarse)`）では、表の中をスクロールさせず、ページのスクロールで見出しの行を画面の上に留める（アプリがページ全体をスクロールさせる幅と同じ）。そのため表の枠の `overflow` は `hidden` ではなく `clip` にする（`hidden` だとスクロールの基準になり、見出しの行が画面の上に留まらない）。
+- `Table` の `stickyHeader` は、親が高さを決めているときに表を縮め、表の中を縦にもスクロールさせて見出しの行を留める（下の部品は表の外に残る）。親が高さを決めていなければ、今までどおり中身の高さになる。見出しのセルを `sticky` にするため、表は `border-collapse: separate`（間隔 0）にする。`collapse` だと、セルの線が見出しと一緒に動かないため。アプリがページ全体をスクロールさせるとき（`--layout-scroll: page`。上の「画面の幅の境目」）は、表の中をスクロールさせず、ページのスクロールで見出しの行を画面の上に留める。そのため表の枠の `overflow` は `hidden` ではなく `clip` にする（`hidden` だとスクロールの基準になり、見出しの行が画面の上に留まらない）。
 - `ErrorMessage` は `role="alert"` を付けて読み上げさせる。入力欄ごとのエラーは `TextInput`・`Select` の `errorMessage` を使う。
 - `SubmitButton` は、親の `<form>` が送信中のあいだ自動で「処理中」になる（React 19 の `useFormStatus`）。
 

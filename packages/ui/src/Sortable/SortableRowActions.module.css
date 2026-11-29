@@ -8,7 +8,7 @@
   display: none;
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .desktop {
     display: none;
   }
