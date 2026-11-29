@@ -21,3 +21,37 @@ a:active {
 body {
   background: var(--color-background);
 }
+
+@property --menu {
+  syntax: "sidebar | folded";
+  inherits: true;
+  initial-value: sidebar;
+}
+
+@property --layout-spacing {
+  syntax: "wide | narrow";
+  inherits: true;
+  initial-value: wide;
+}
+
+:root {
+  --layout-scroll: page;
+}
+
+@media (width >= 1280px) and (not (pointer: coarse)) {
+  :root {
+    --layout-scroll: frame;
+  }
+}
+
+@media (768px <= width <= 1279px) {
+  :root {
+    --layout-spacing: narrow;
+  }
+}
+
+@media (width <= 1079px) {
+  :root {
+    --menu: folded;
+  }
+}

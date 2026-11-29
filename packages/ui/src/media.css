@@ -1,0 +1,17 @@
+@property --viewport {
+  syntax: "mobile | wide";
+  inherits: true;
+  initial-value: wide;
+}
+
+@property --layout-scroll {
+  syntax: "frame | page";
+  inherits: true;
+  initial-value: frame;
+}
+
+@media (width <= 767px) {
+  :root {
+    --viewport: mobile;
+  }
+}

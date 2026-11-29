@@ -28,7 +28,7 @@
   --month-width: 80px;
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .monthly {
     --month-width: 64px;
   }

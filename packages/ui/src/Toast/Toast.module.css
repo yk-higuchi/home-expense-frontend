@@ -113,7 +113,7 @@
   }
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .toast {
     inset: auto var(--space-400) var(--space-400) auto;
   }

@@ -6,13 +6,13 @@
   display: contents;
 }
 
-@media (width >= 1080px) {
+@container style(--menu: sidebar) {
   .collapsed {
     display: none;
   }
 }
 
-@media (768px <= width <= 1079px) {
+@container style(--menu: folded) {
   .mobile {
     display: contents;
   }
@@ -26,19 +26,7 @@
   }
 }
 
-@media (width <= 767px) {
-  .mobile {
-    display: contents;
-  }
-
-  .desktop {
-    display: none;
-  }
-
-  .menu:not(.open) {
-    display: none;
-  }
-
+@container style(--viewport: mobile) {
   .menu > * {
     width: 100%;
     height: auto;

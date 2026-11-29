@@ -89,7 +89,7 @@
   line-height: var(--text-body-line-height);
 }
 
-@media (width <= 767px) {
+@container style(--viewport: mobile) {
   .list {
     grid-template-columns: minmax(0, 1fr);
   }
