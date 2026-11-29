@@ -42,7 +42,7 @@ pnpm fix              # Biome と Stylelint の自動修正
 - 変数は `@property` で登録し、取れる値と既定値を決めている。違う値を入れると無効になり、既定値（`wide`・`frame`）に戻る。
 - アプリと Storybook は、`tokens.css` と一緒に `media.css` を読み込む（`@home-expense/ui/media.css`）。`tokens.css` は Figma の変数と照合するので、Figma にない変数は `media.css` に置く。
 - スタイルクエリは、条件を親の要素の値で判断する。`:root` の値を子が引き継ぐので `body` から下ではどこでも使えるが、`html` 要素そのものには使えない。
-- スタイルクエリ（CSS 変数を条件にするもの）は Chrome・Edge 111、Safari・iOS Safari 18、Firefox 151 から使える。これより古いブラウザでは、スマホでも幅の広い画面の見せ方になる。
+- スタイルクエリ（CSS 変数を条件にするもの）は Chrome・Edge 111、Safari・iOS Safari 18、Firefox 151 から使える。これより古いブラウザでは、スマホでも幅の広い画面の見せ方になる。対応するブラウザはリポジトリのルートの `.browserslistrc` で決めている（`app/README.md` の「対応するブラウザ」）。
 - `@media (pointer: coarse)` と `@media (prefers-reduced-motion: …)` は数字の境目を持たないので、そのまま `@media` で書く。
 
 ## 実装メモ
