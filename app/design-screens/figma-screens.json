@@ -4586,7 +4586,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート",
       "width": 1440,
-      "height": 1378,
+      "height": 1742,
       "sidebar": {
         "width": 242
       },
@@ -4612,7 +4612,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート",
       "width": 390,
-      "height": 1330,
+      "height": 1844,
       "sidebar": null,
       "content": {
         "x": 33,
@@ -4636,7 +4636,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート",
       "width": 1920,
-      "height": 1378,
+      "height": 1742,
       "sidebar": {
         "width": 242
       },
@@ -4662,7 +4662,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート",
       "width": 1024,
-      "height": 1330,
+      "height": 1694,
       "sidebar": null,
       "content": {
         "x": 33,
@@ -4686,7 +4686,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート（読み込み中）",
       "width": 1440,
-      "height": 1378,
+      "height": 1652,
       "sidebar": {
         "width": 242
       },
@@ -4712,7 +4712,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート（読み込み中）",
       "width": 1920,
-      "height": 1378,
+      "height": 1652,
       "sidebar": {
         "width": 242
       },
@@ -4738,7 +4738,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート（読み込み中）",
       "width": 1024,
-      "height": 1298,
+      "height": 1572,
       "sidebar": null,
       "content": {
         "x": 33,
@@ -4762,7 +4762,7 @@
       "page": "画面 / 年間レポート",
       "state": "年間レポート（読み込み中）",
       "width": 390,
-      "height": 1298,
+      "height": 1572,
       "sidebar": null,
       "content": {
         "x": 33,
