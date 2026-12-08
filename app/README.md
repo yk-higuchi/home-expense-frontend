@@ -254,6 +254,7 @@ release-please は `GITHUB_TOKEN` で動かす。`GITHUB_TOKEN` で作った PR�
 ## HOME・年間レポート
 
 - HOME（`ui/expense-aggregate.tsx`）・年間レポート（`ui/annual-report.tsx`）とグラフ（`ui/parts/balance-chart.tsx`）はサーバーコンポーネント。年（HOME は年と月）のプルダウンと、移動中に内容を薄くする表示だけを `ui/parts/period-filter-frame.tsx`（クライアントコンポーネント）に分け、サーバーで描いた内容を `children` で受け取る。
+- 「支出の多い順」のカードは `ui/parts/expense-ranking.tsx` にまとめ、HOME（その月）と年間レポート（その年）で使う。集計 API（`/v1/balance-statistics`）の属性ごとの内訳を、固定費と変動費を混ぜて金額の大きい順に並べる。年間レポートでは月別の推移のグラフの後に置き、全項目を出す（カードの中ではスクロールさせず、ページ全体がスクロールする）。HOME（PC）はカードの中だけをスクロールさせるので、スクロールする領域（キーボードで操作できるよう `tabIndex`）を付ける。
 
 ## サーバーコンポーネントとクライアントコンポーネントの分け方
 

@@ -17,6 +17,7 @@ import {
   monthLabel,
 } from "@/core/balance";
 import BalanceChart from "@/ui/parts/balance-chart";
+import ExpenseRanking from "@/ui/parts/expense-ranking";
 import { LoadFailed } from "@/ui/parts/load-failed";
 import PeriodFilterFrame from "@/ui/parts/period-filter-frame";
 import { ANNUAL_COLUMNS } from "@/ui/parts/table-columns";
@@ -58,6 +59,10 @@ const AnnualReport = ({ year, report }: Props): ReactElement => {
         />
       </SummaryList>
       <BalanceChart title="月別の推移" points={series} showTable={false} />
+      <ExpenseRanking
+        statistics={statistics}
+        empty="この年の支出はありません"
+      />
       <Card title="月別の収支">
         <Table
           variant="plain"
