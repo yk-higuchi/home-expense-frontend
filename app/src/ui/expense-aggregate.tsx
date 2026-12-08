@@ -1,23 +1,17 @@
 import {
   Amount,
-  BarList,
   Breakdown,
   BreakdownGroup,
   BreakdownItem,
-  Card,
   SummaryList,
   SummaryRow,
 } from "@home-expense/ui";
 import type { ReactElement } from "react";
 import type { BalanceStatistics } from "@/core/balance";
+import ExpenseRanking from "@/ui/parts/expense-ranking";
 import { LoadFailed } from "@/ui/parts/load-failed";
 import PeriodFilterFrame from "@/ui/parts/period-filter-frame";
 import style from "./expense-aggregate.module.css";
-
-const EXPENSE_SERIES = [
-  { id: "fixed", label: "固定費", color: "var(--color-chart-fixed)" },
-  { id: "variable", label: "変動費", color: "var(--color-chart-variable)" },
-];
 
 interface Props {
   year: number;
@@ -45,18 +39,6 @@ const ExpenseAggregate = ({ year, month, statistics }: Props): ReactElement => {
   }
   const { income, fixedExpense, variableExpense, expenseTotal, net } =
     statistics;
-  const ranking = [
-    ...fixedExpense.items.map((item) => ({ ...item, series: "fixed" })),
-    ...variableExpense.items.map((item) => ({ ...item, series: "variable" })),
-  ]
-    .filter(({ amount }) => amount > 0)
-    .sort((a, b) => b.amount - a.amount)
-    .map(({ id, name, amount, series }) => ({
-      id,
-      label: name,
-      value: amount,
-      series,
-    }));
   return (
     <PeriodFilterFrame path="/home" year={year} month={month} classes={classes}>
       <div className={style.main}>
@@ -101,21 +83,12 @@ const ExpenseAggregate = ({ year, month, statistics }: Props): ReactElement => {
           </BreakdownGroup>
         </Breakdown>
       </div>
-      <Card title="支出の多い順" className={style.ranking}>
-        <section
-          className={style.rankingScroll}
-          aria-label="支出の多い順の一覧"
-          // biome-ignore lint/a11y/noNoninteractiveTabindex: 中だけスクロールする領域を、キーボードでもスクロールできるようにする
-          tabIndex={0}
-        >
-          <BarList
-            items={ranking}
-            total={expenseTotal}
-            series={EXPENSE_SERIES}
-            empty="この月の支出はありません"
-          />
-        </section>
-      </Card>
+      <ExpenseRanking
+        statistics={statistics}
+        empty="この月の支出はありません"
+        className={style.ranking}
+        scrollClassName={style.rankingScroll}
+      />
     </PeriodFilterFrame>
   );
 };

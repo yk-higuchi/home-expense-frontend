@@ -47,6 +47,20 @@ const Totals = (): ReactElement => (
   </SummaryList>
 );
 
+const RankingSkeleton = ({
+  className,
+}: {
+  className?: string;
+}): ReactElement => (
+  <Card title="支出の多い順" className={className}>
+    <div className={style.bars}>
+      {[100, 80, 60, 40, 20].map((width) => (
+        <Skeleton key={width} width={`${width}%`} />
+      ))}
+    </div>
+  </Card>
+);
+
 const ExpenseListSkeleton = (): ReactElement => (
   <div className={layout.page}>
     <div className={layout.toolbar}>
@@ -108,13 +122,7 @@ const HomeSkeleton = (): ReactElement => (
           <BreakdownGroup label="変動費" amount={null} />
         </Breakdown>
       </div>
-      <Card title="支出の多い順" className={aggregate.ranking}>
-        <div className={style.bars}>
-          {[100, 80, 60, 40, 20].map((width) => (
-            <Skeleton key={width} width={`${width}%`} />
-          ))}
-        </div>
-      </Card>
+      <RankingSkeleton className={aggregate.ranking} />
     </div>
   </div>
 );
@@ -129,6 +137,7 @@ const AnnualReportSkeleton = (): ReactElement => (
       <Card title="月別の推移">
         <div className={style.chart} />
       </Card>
+      <RankingSkeleton />
       <Card title="月別の収支">
         <Table
           variant="plain"
