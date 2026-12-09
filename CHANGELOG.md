@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/yk-higuchi/home-expense-frontend/compare/v1.6.0...v1.7.0) (2026-12-09)
+
+
+### Features
+
+* 年間レポートに支出の多い順のグラフを出す ([5708723](https://github.com/yk-higuchi/home-expense-frontend/commit/57087233b1afa4e7a64ca42f2e9fd1353f0a1061))
+
 ## [1.6.0](https://github.com/yk-higuchi/home-expense-frontend/compare/v1.5.0...v1.6.0) (2026-11-25)
 
 
